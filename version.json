@@ -1,9 +1,9 @@
 {
-  "version": "v2.9.13",
-  "version_code": 20261123,
-  "release_date": "2026-11-13",
-  "tarball_size_bytes": 7032202,
+  "version": "v2.9.14",
+  "version_code": 20261124,
+  "release_date": "2026-11-16",
+  "tarball_size_bytes": 7042891,
   "tarball_url": "https://raw.githubusercontent.com/snailll2/Konke-Custom-GUI/main/release/s1e_custom_gui_latest.tar.gz",
-  "title": "v2.9.13 web 离线更新(上传固件包直接安装) + 安装链健壮性",
-  "changelog": "1. ★web 离线更新: 上传本地固件包直接安装(无需设备访问 GitHub), 上传前空间预检+完整性校验\n2. 安装链健壮性: do_ota.sh 断点续传重试(RAM 紧张 OOM 自愈), web OTA 委托权威脚本(双源漂移修复)\n3. v2.9.12 全部内容(传感器单位分级渲染/unit 配置/本地控制提速 36 倍/路由表全量/黑匣子)"
+  "title": "v2.9.14 对齐 aciga 米家加固(token 自愈/回执校验/分页) + 背光自愈",
+  "changelog": "1. 对齐 aciga 米家加固(9 项): token 续期策略(expires_in 秒数/单飞行/401 自愈/免 fork 传输)\n2. 轮询引用跨实体去重 + 回包严格解析(信封/行边界/行级 code/标量校验)\n3. 云响应缓冲 16K→32K + 截断整包拒收; 设备列表两条路径分页(>200 台不再丢尾)\n4. 控制回执校验: 属性/动作级 code + 单属性回读比对(拒绝不再误报成功)\n5. rules 严格 schema(JSON+对象类型) + 原子落位(.tmp+mv)\n6. 背光自愈硬化: PWM 死态自动恢复(硬重启后亮度失效自愈)\n7. tmpfs 日志回收扩容(api_access/lic_watch 曾撑爆 /tmp)\n8. v2.9.13 全部内容(web 离线更新/单位分级渲染/黑匣子/本地控制提速)"
 }
