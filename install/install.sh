@@ -100,7 +100,14 @@ if [ -d "$OTA_DIR/staging/moore4c" ]; then
     fi
     cp -f $OTA_DIR/staging/init.d/S20app /etc/init.d/S20app 2>/dev/null
     cp -f $OTA_DIR/staging/init.d/S91moore4c /etc/init.d/S91moore4c 2>/dev/null
-    chmod 755 /etc/init.d/S20app /etc/init.d/S91moore4c 2>/dev/null
+    cp -f $OTA_DIR/staging/init.d/S05loadkol /etc/init.d/S05loadkol 2>/dev/null
+    chmod 755 /etc/init.d/S20app /etc/init.d/S91moore4c /etc/init.d/S05loadkol 2>/dev/null
+fi
+# 系统根证书(159/230 实证: 原厂 /etc/ssl/certs 为空 → curl/mips ensure_cert 全挂)
+if [ -f "$OTA_DIR/staging/ca_certs.tgz" ]; then
+  mkdir -p /etc/ssl/certs
+  tar -xzf $OTA_DIR/staging/ca_certs.tgz -C /etc/ssl/certs/ 2>/dev/null
+  rm -f $OTA_DIR/staging/ca_certs.tgz
 fi
 cp -f $OTA_DIR/staging/* /data/scripts/ 2>/dev/null
 cp -f /data/scripts/s1e_standalone_app_konke /data/moore4c/bin/ 2>/dev/null

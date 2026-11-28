@@ -58,9 +58,17 @@ done
 
 > 安装脚本内部同样走多镜像回退下载固件包（ghfast / ghproxy / jsdelivr / raw），
 > 覆盖式部署保留授权与全部用户配置。
-> **支持全新原厂设备**：统一固件包自带完整运行栈（busybox 工具链/运行库/启动器/
-> init.d 模板/主题，约 13.7MB），脚本检测到无既有安装时自动做完整接管，
-> 原厂 S90app 自动备份到 /data/S90app.stock。前提：原厂系统完好（/app 与内核模块原封未动）。
+> **支持全新原厂设备**：统一固件包（v2.9.14+，约 16.5MB）自带完整运行栈——
+> busybox 工具链 / 服务四件（property_service/ubusd/miio_agent/sysservice）/
+> wpa 链 / 全量运行库（libcrypto/mosquitto/mi_*）/ 启动器 / init.d 模板 /
+> 主题包 / 系统根证书。脚本检测到无既有安装时自动做完整接管，原厂 S90app
+> 自动备份到 /data/S90app.stock。前提：原厂系统完好（/app 与内核模块原封未动）。
+>
+> **init.d 接管链**（v13 形态，159 实证）：
+> `S05loadkol`（MPP ko+fb 注册，★必须先于 lua，否则卡 uboot logo）→
+> `S20app`（fb0stop 预加载启 lua，open fb0 触发 lcm init 后瞬间 STOP——
+> 原厂 UI 零闪现，语音随之静默）→ `S91moore4c`（等 T 态 → start.sh → app 接管）。
+> **严禁对 T 态 lua 执行 kill/CONT 以外的操作**；恢复语音: `kill -CONT $(pidof lua)`。
 
 ## 安装（一键脚本，推荐）
 
@@ -72,8 +80,9 @@ cd Konke-Custom-GUI/install
 ./install.sh <设备IP>            # 例: ./install.sh 192.168.50.120
 ```
 
-脚本自动完成: 资源检查 → payload 组装 → 上传 → md5 校验 → 幂等部署 →
-启动验证（6 进程）。安装日志全程输出。
+脚本自动完成: 固件包获取（仓库内优先）→ 上传 → 幂等部署（运行栈+init.d
+接管链+主题+系统根证书）→ 启动验证（app/服务四件进程计数）。
+安装日志全程输出；大文件传输走设备端 curl 拉取时自动回退。
 
 **默认不携带米家凭据**（干净安装）。如需连带部署凭据:
 
