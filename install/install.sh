@@ -73,7 +73,7 @@ FREE_KB=$(df -k /data 2>/dev/null | tail -1 | awk '{print $4}')
 [ -n "$FREE_KB" ] && [ "$FREE_KB" -lt 40960 ] && { echo "DATA-SPACE-LOW: ${FREE_KB}KB"; exit 1; }
 # 全新原厂设备同样支持: 统一包自带完整运行栈, 首次安装自动接管(见 README)
 OTA_DIR=/data/moore4c/ota
-mkdir -p $OTA_DIR/staging
+mkdir -p $OTA_DIR/staging /data/scripts /data/www/cgi-bin /etc/config/intercom /data/moore4c
 tar -xzf /data/moore4c/ota/pkg.tar.gz -C $OTA_DIR/staging/ || { echo "EXTRACT-FAIL"; exit 1; }
 # 用户数据默认文件保护清单: 与包内实际存在的默认配置一一对应
 for CFG in layout_p0.json sys_settings.json ha_config.json ha_cards.json switch_config.json voice_map.json; do
