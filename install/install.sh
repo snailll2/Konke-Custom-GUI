@@ -130,10 +130,25 @@ echo "=== alive $OK/4 ==="
 [ "$OK" -ge 3 ] && echo "=== install done ===" || { echo "=== install failed, check /tmp/m4c-boot.log ==="; exit 1; }
 REOF
 
-# ---------- 4. 上传 ----------
-say "上传固件包到 $IP ..."
+# ---------- 4. 上传(scp 优先; 大文件断流时回退"设备端 curl 从电脑拉") ----------
+WANT_MD5=$(md5 -q "$PKG" 2>/dev/null || md5sum "$PKG" | awk '{print $1}')
+LOCAL_IP=$(ipconfig getifaddr en1 2>/dev/null || ipconfig getifaddr en0 2>/dev/null || hostname -I 2>/dev/null | awk '{print $1}')
 "$WORK/sshrun.exp" "mkdir -p /data/moore4c/ota" >/dev/null 2>&1
-"$WORK/scp.exp" "$PKG" "/data/moore4c/ota/pkg.tar.gz" >/dev/null 2>&1 || fail "上传失败: 固件包"
+GOT=$("$WORK/scp.exp" "$PKG" "/data/moore4c/ota/pkg.tar.gz" >/dev/null 2>&1; "$WORK/sshrun.exp" "md5sum /data/moore4c/ota/pkg.tar.gz 2>/dev/null | awk '{print \$1}'" 2>/dev/null | grep -vE "password:|spawn" | tail -1 | tr -d '[:space:]')
+if [ "$GOT" = "$WANT_MD5" ]; then
+  say "固件包上传完成 (scp, md5 ok)"
+else
+  say "scp 传输异常, 回退设备端 curl 拉取..."
+  SRV_PORT=18923
+  ( cd "$(dirname "$PKG")" && nohup python3 -m http.server $SRV_PORT --bind 0.0.0.0 >/dev/null 2>&1 & echo $! > /tmp/m4c_httpsrv.pid )
+  sleep 1.5
+  [ -n "$LOCAL_IP" ] || fail "无法获取本机局域网 IP(设备 curl 拉取需要)"
+  "$WORK/sshrun.exp" "/data/moore4c/bin/curl -s -m 600 -o /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG") || curl -s -m 600 -o /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG")" >/dev/null 2>&1
+  GOT=$("$WORK/sshrun.exp" "md5sum /data/moore4c/ota/pkg.tar.gz 2>/dev/null | awk '{print \$1}'" 2>/dev/null | grep -vE "password:|spawn" | tail -1 | tr -d '[:space:]')
+  kill $(cat /tmp/m4c_httpsrv.pid 2>/dev/null) 2>/dev/null; rm -f /tmp/m4c_httpsrv.pid
+  [ "$GOT" = "$WANT_MD5" ] || fail "固件包上传失败(scp 与 curl 回退均未通过 md5 校验)"
+  say "固件包设备端拉取完成 (md5 ok)"
+fi
 "$WORK/scp.exp" "$WORK/install_remote.sh" "/tmp/install_remote_$$.sh" >/dev/null 2>&1 || fail "上传失败: 部署脚本"
 
 # ---------- 5. 远程执行 ----------
