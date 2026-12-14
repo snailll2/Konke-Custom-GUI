@@ -143,7 +143,7 @@ else
   ( cd "$(dirname "$PKG")" && nohup python3 -m http.server $SRV_PORT --bind 0.0.0.0 >/dev/null 2>&1 & echo $! > /tmp/m4c_httpsrv.pid )
   sleep 1.5
   [ -n "$LOCAL_IP" ] || fail "无法获取本机局域网 IP(设备 curl 拉取需要)"
-  "$WORK/sshrun.exp" "/data/moore4c/bin/curl -s -m 600 -o /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG") || curl -s -m 600 -o /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG")" >/dev/null 2>&1
+  "$WORK/sshrun.exp" "/data/moore4c/bin/curl -s -m 600 -o /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG") || curl -s -m 600 -o /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG") || wget -q -O /data/moore4c/ota/pkg.tar.gz http://$LOCAL_IP:$SRV_PORT/$(basename "$PKG")" >/dev/null 2>&1
   GOT=$("$WORK/sshrun.exp" "md5sum /data/moore4c/ota/pkg.tar.gz 2>/dev/null | awk '{print \$1}'" 2>/dev/null | grep -vE "password:|spawn" | tail -1 | tr -d '[:space:]')
   kill $(cat /tmp/m4c_httpsrv.pid 2>/dev/null) 2>/dev/null; rm -f /tmp/m4c_httpsrv.pid
   [ "$GOT" = "$WANT_MD5" ] || fail "固件包上传失败(scp 与 curl 回退均未通过 md5 校验)"
