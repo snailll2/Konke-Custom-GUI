@@ -95,13 +95,12 @@ if [ -d "$OTA_DIR/staging/moore4c" ]; then
     cp -a $OTA_DIR/staging/moore4c/res/. /data/moore4c/res/ 2>/dev/null
     cp -f $OTA_DIR/staging/moore4c/start.sh /data/moore4c/start.sh
     chmod 755 /data/moore4c/start.sh
-    if [ -f /etc/init.d/S90app ] && [ ! -f /etc/init.d/S20app ]; then
-        cp -f /etc/init.d/S90app /data/S90app.stock; rm -f /etc/init.d/S90app
-    fi
-    cp -f $OTA_DIR/staging/init.d/S20app /etc/init.d/S20app 2>/dev/null
+    # v2.9.18 coexist 形态: S90app 保留(lua 负责显示初始化/语音), 不再删除;
+    # S20app(fb0stop) 废弃不再安装 — 131/197/241 三台装机必死实证。
     cp -f $OTA_DIR/staging/init.d/S91moore4c /etc/init.d/S91moore4c 2>/dev/null
     cp -f $OTA_DIR/staging/init.d/S05loadkol /etc/init.d/S05loadkol 2>/dev/null
-    chmod 755 /etc/init.d/S20app /etc/init.d/S91moore4c /etc/init.d/S05loadkol 2>/dev/null
+    chmod 755 /etc/init.d/S91moore4c /etc/init.d/S05loadkol 2>/dev/null
+    rm -f /etc/init.d/S20app
 fi
 # 系统根证书(159/230 实证: 原厂 /etc/ssl/certs 为空 → curl/mips ensure_cert 全挂)
 if [ -f "$OTA_DIR/staging/ca_certs.tgz" ]; then

@@ -1,9 +1,9 @@
 {
-  "version": "v2.9.17",
-  "version_code": 20261202,
-  "release_date": "2026-12-01",
-  "tarball_size_bytes": 16378463,
+  "version": "v2.9.18",
+  "version_code": 20261215,
+  "release_date": "2026-12-15",
+  "tarball_size_bytes": 16383559,
   "tarball_url": "https://raw.githubusercontent.com/snailll2/Konke-Custom-GUI/main/release/s1e_custom_gui_latest.tar.gz",
-  "title": "v2.9.17 修复主题设备图预览 404 + HA 实体 JSON 非法逗号",
-  "changelog": "1. 修复 web 编辑器主题设备图/壁纸/瓦片预览 404: api 补 get_bg handler(授权白名单早有但 handler 从未实现)\n2. bg 预览图镜像从废弃 /tmp/www 补到 httpd docroot /data/www(app 启动镜像 + 上传双写)\n3. 修复 get_ha_entities 尾部 \",]\" 非法 JSON: 合并米家实体先预数, 0 项不补逗号(模板/native 两路径)\n4. 米家设备列表聚合缓冲 2MB + 设备名响应 256KB 堆(防撞顶/names=0)\n5. web 首页精简(GPIO 直控) + 完整安装形态(S05loadkol/S20app/S91 + CA + 主题)\n6. v2.9.16 全部内容"
+  "title": "v2.9.18 默认装机形态切换 coexist(零死机) + 渐变滑条 + 彩光控制",
+  "changelog": "1. ★默认装机形态切换: 废弃 fb0stop 冷启动链(131/197/241 三台装机必死, 50% 失败率), 改为 coexist——原厂 S90app 保留(lua 显示初始化/语音), S91 等 lua 开 fb0 后起 app 覆盖显示并 SIGSTOP 冻结 lua(原厂画面数秒后永久消失, 语音静默)\n2. 渐变滑条: 灯亮度(暗→亮)/色温(暖→冷)/风扇(弱→强)逐列 ARGB 渐变, 设备端 8 处 + web 编辑器 mock 同步\n3. 米家彩光控制(移植 aciga): spec color 槽 + hs_color/rgb_color 翻译下发 + 彩虹 hue 滑条(rgb_cap 灯) + hs 能力声明; 旧表需触发设备刷新填槽\n4. v2.9.17 全部内容(HA JSON 逗号修复/主题预览 404/米家缓冲加固)"
 }
