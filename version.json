@@ -1,9 +1,9 @@
 {
-  "version": "v2.9.19",
+  "version": "v2.9.20",
   "version_code": 20261220,
   "release_date": "2026-12-20",
-  "tarball_size_bytes": 16406453,
+  "tarball_size_bytes": 16538840,
   "tarball_url": "https://raw.githubusercontent.com/snailll2/Konke-Custom-GUI/main/release/s1e_custom_gui_latest.tar.gz",
-  "title": "v2.9.19 内置 ha_daemon(HA 实体/温湿度传感器瓦片上屏) + ha_daemon ld-linux malloc 崩溃修复",
-  "changelog": "1. ★发布包内置 ha_daemon(HA 实体状态轮询守护): 配置 HA 后 layout 的 sensor/entity 瓦片可直接显示 HA 实体(温湿度等); 实测 sensor.mopad_lite 温度 15°C/湿度 43% 上屏并实时刷新\n2. ★修复 ha_daemon 在 Konke(glibc 2.31) 1-3 分钟必崩: 链接带了 ld-linux 使 free/realloc/malloc 绑到 ld.so 的 minimal allocator(dl-minimal.c alloc_last_block 断言, 退出码 127) — ELF 补丁改绑 libc.so.6, 已稳跑\n3. ha_daemon 仅当 ha_config.json 配置了 ha_url 才启动(start.sh 拉起 + S91 watchdog 兜底, 崩了只补起 daemon 不重启 app/不闪屏); 未配 HA 的设备行为不变\n4. 安装脚本 chmod 补 ha_daemon; v2.9.18 全部内容(coexist 默认形态/渐变滑条/彩光控制)"
+  "title": "v2.9.20 感应联动亮屏: 关联人体/二元传感器或开关 — 有人保持亮屏, 无人自动熄屏",
+  "changelog": "1. ★新增「感应联动亮屏」设置(web 设置页): 可关联一个 binary_sensor(人体/存在/二元传感器) 或 switch; 实体为 on 时屏幕保持亮屏并自动唤醒(黑屏点亮/锁屏回主页), 变回 off 后恢复待机倒计时并按「自动待机时间」自动锁屏/熄屏\n2. ha_daemon: 读取 sys_settings.json keepon_entity, 每轮轮询 + WS state_changed 秒级推送其状态, 写入 /tmp/ha_states.json (keepon_entity/keepon_state); 同时支持 mijia.* 实体走米家实体池\n3. app: 新增 keepon 状态判定与主循环联动(仅配了关联实体才生效, 未配置行为不变); 保存设置实时生效无需重启\n4. v2.9.19 全部内容(内置 ha_daemon + HA 温湿度传感器上屏 + ld-linux malloc 崩溃修复)"
 }
