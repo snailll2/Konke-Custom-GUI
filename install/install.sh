@@ -115,7 +115,7 @@ mkdir -p /data/www/cgi-bin
 cp -f /data/scripts/index.html /data/www/index.html 2>/dev/null
 cp -f /data/scripts/api.cgi /data/www/cgi-bin/api.cgi 2>/dev/null
 rm -rf $OTA_DIR
-chmod 755 /data/moore4c/bin/* /data/scripts/api.cgi /data/scripts/relay.sh /data/scripts/do_ota.sh /data/scripts/fetch_https.sh /data/scripts/http_body_strip /data/scripts/index.html 2>/dev/null
+chmod 755 /data/moore4c/bin/* /data/scripts/api.cgi /data/scripts/relay.sh /data/scripts/do_ota.sh /data/scripts/fetch_https.sh /data/scripts/http_body_strip /data/scripts/ha_daemon /data/scripts/index.html 2>/dev/null
 chmod 644 /data/scripts/*.json /data/scripts/*.bin /data/www/index.html 2>/dev/null
 sh /data/moore4c/start.sh >/tmp/m4c-boot.log 2>&1
 sleep 8

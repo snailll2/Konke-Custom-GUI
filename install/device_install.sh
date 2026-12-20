@@ -116,7 +116,7 @@ cp -f $REL/api.cgi    /data/www/cgi-bin/api.cgi 2>/dev/null
 
 # ---------- 4. 权限与授权迁移 ----------
 chmod 755 $BASE/bin/* $REL/api.cgi $REL/relay.sh $REL/do_ota.sh \
-         $REL/fetch_https.sh $REL/http_body_strip 2>/dev/null
+         $REL/fetch_https.sh $REL/http_body_strip $REL/ha_daemon 2>/dev/null
 chmod 644 $REL/*.json $REL/*.bin $REL/index.html 2>/dev/null
 # 授权迁移(旧 overlay 路径 → /data 持久层; 定版 /data/scripts/license.json)
 for OLD in /etc/config/intercom/license.json /data/moore4c/license.json; do
